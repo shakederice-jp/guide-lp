@@ -5,11 +5,12 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "IPO企業の儲けの仕組み・上場ストーリー・競合との違いを読み解く",
   description:
-    "9軸のスコア分析より前に無料で読める「深掘り3要素」。儲けの仕組み・上場ストーリー・競合との違いをご紹介します。",
+    SHOWCASE_MODE ? "9軸のスコア分析より前に読める「深掘り3要素」。儲けの仕組み・上場ストーリー・競合との違いをご紹介します。" : "9軸のスコア分析より前に無料で読める「深掘り3要素」。儲けの仕組み・上場ストーリー・競合との違いをご紹介します。",
   path: "/deep-dive-3-points",
 });
 
@@ -18,7 +19,7 @@ export default function DeepDive3PointsPage() {
     <article>
       <ArticleJsonLd
         title="IPO企業の儲けの仕組み・上場ストーリー・競合との違いを読み解く"
-        description="9軸のスコア分析より前に無料で読める「深掘り3要素」。儲けの仕組み・上場ストーリー・競合との違いをご紹介します。"
+        description={SHOWCASE_MODE ? "9軸のスコア分析より前に読める「深掘り3要素」。儲けの仕組み・上場ストーリー・競合との違いをご紹介します。" : "9軸のスコア分析より前に無料で読める「深掘り3要素」。儲けの仕組み・上場ストーリー・競合との違いをご紹介します。"}
         path="/deep-dive-3-points"
       />
       <h1 className="mb-6 font-heading text-3xl font-bold text-brand-tealDark">
@@ -29,9 +30,9 @@ export default function DeepDive3PointsPage() {
         9軸のスコア分析に入る前に、その会社を知っておきたいと感じたことはありませんか。
       </P>
       <P>
-        「IPO企業情報AI分析レポート」の分析ページには、スコア分析より前に読める無料の「深掘り3要素」を用意しています。この記事では、その内容をご紹介します。
+        「IPO企業情報AI分析レポート」の分析ページには、スコア分析より前に読める{SHOWCASE_MODE ? "" : "無料の"}「深掘り3要素」を用意しています。この記事では、その内容をご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>3つの要素</H2>
@@ -46,7 +47,7 @@ export default function DeepDive3PointsPage() {
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/deep-dive-accordion.png"
-          alt="無料公開の深掘り3要素アコーディオン。ビジネスモデル(儲けの仕組み)・上場までのストーリー・競合企業との違いの3項目が、折りたたみ形式で並んでいる"
+          alt="深掘り3要素アコーディオン。ビジネスモデル(儲けの仕組み)・上場までのストーリー・競合企業との違いの3項目が、折りたたみ形式で並んでいる"
           width={1041}
           height={394}
           className="h-auto w-full"
@@ -56,9 +57,9 @@ export default function DeepDive3PointsPage() {
         </p>
       </div>
 
-      <H2>有料分析より前に、無料で読めます</H2>
+      <H2>{SHOWCASE_MODE ? "スコア分析より前に、読めます" : "有料分析より前に、無料で読めます"}</H2>
       <P>
-        この3要素は、スコア分析のパートより上に配置しています。登録前の方でも、無料で読んでいただけます。
+        この3要素は、スコア分析のパートより上に配置しています。{SHOWCASE_MODE ? "どなたでも、お読みいただけます。" : "登録前の方でも、無料で読んでいただけます。"}
       </P>
       <P>
         折りたたみ形式になっているため、気になった要素だけを開いてお読みいただけます。9軸の詳しいスコア分析は<InlineLink href="/9axis-method">IPOの9軸分析メソッドとは</InlineLink>でご紹介しています。
@@ -76,13 +77,13 @@ export default function DeepDive3PointsPage() {
 
       <H2>まとめ</H2>
       <UL>
-        <li>分析ページには、儲けの仕組み・上場ストーリー・競合との違いの3要素を無料で掲載しています。</li>
-        <li>有料のスコア分析より前に、登録前の方でもお読みいただけます。</li>
+        <li>分析ページには、儲けの仕組み・上場ストーリー・競合との違いの3要素を{SHOWCASE_MODE ? "" : "無料で"}掲載しています。</li>
+        <li>{SHOWCASE_MODE ? "スコア分析より前に、どなたでもお読みいただけます。" : "有料のスコア分析より前に、登録前の方でもお読みいただけます。"}</li>
         <li>マーケットトレンドのページでも、短くまとめた記事として読めます。</li>
       </UL>
 
       <H2>深掘り3要素を実際にご覧ください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks

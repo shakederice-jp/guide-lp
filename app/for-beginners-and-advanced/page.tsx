@@ -4,6 +4,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "IPO分析は初心者から中上級者まで|レベル別の読み方",
@@ -30,7 +31,7 @@ export default function ForBeginnersAndAdvancedPage() {
       <P>
         「IPO企業情報AI分析レポート」の分析ページには、初心者向けと中上級者向けの2つの読み方を用意しています。この記事では、その違いをご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>初心者向けの分析</H2>
@@ -59,13 +60,13 @@ export default function ForBeginnersAndAdvancedPage() {
       </UL>
 
       <H2>自分に合う読み方を試してみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks
         links={[
           { href: "/9axis-method", label: "IPOの9軸分析メソッドとは" },
-          { href: "/9axis-free-guide", label: "IPO分析の9軸参考資料を無料で全公開" },
+          { href: "/9axis-free-guide", label: (SHOWCASE_MODE ? "IPO分析の9軸参考資料を全公開" : "IPO分析の9軸参考資料を無料で全公開") },
           { href: "/edinet-ai-analysis", label: "目論見書(EDINET)をAIが自動解析" },
         ]}
       />

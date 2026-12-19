@@ -5,6 +5,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "「IPO企業情報AI分析レポート」が本日ローンチ ― 大手町調査室九課が運営",
@@ -31,8 +32,9 @@ export default function LaunchPage() {
       <P>
         大手町調査室九課は本日、IPO(新規上場)銘柄をAIが分析するWebサービス「IPO企業情報AI分析レポート」をローンチしました。この記事では、サービスの全体像をご紹介します。あわせて、当調査室九課がこのサービスに込めた4つの想いもご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
+      {!SHOWCASE_MODE && (
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/top-page-calendar.png"
@@ -45,6 +47,7 @@ export default function LaunchPage() {
           2026年10月時点の表示(画面は一例です)
         </p>
       </div>
+      )}
 
       <H2>IPO企業情報AI分析レポートとは</H2>
       <P>
@@ -58,11 +61,12 @@ export default function LaunchPage() {
         <li><InlineLink href="/for-beginners-and-advanced">初心者向け・中・上級者向けの2つの読み方を用意する</InlineLink></li>
         <li><InlineLink href="/1million-simulation">公募価格で100万円買っていたら、現在いくらかを確認できる</InlineLink></li>
         <li><InlineLink href="/lockup-countdown">ロックアップ解除日までのカウントダウンを表示する</InlineLink></li>
-        <li><InlineLink href="/9axis-free-guide">9軸の参考資料を、折りたたみなしで無料公開する</InlineLink></li>
+        <li><InlineLink href="/9axis-free-guide">{SHOWCASE_MODE ? "9軸の参考資料を、折りたたみなしで公開する" : "9軸の参考資料を、折りたたみなしで無料公開する"}</InlineLink></li>
       </UL>
       <P>
         公募価格で100万円買っていたら、現在いくらかを確認できます。銘柄ごとに、次のように表示されます。
       </P>
+      {!SHOWCASE_MODE && (
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/ipo-simulation-list.png"
@@ -75,6 +79,7 @@ export default function LaunchPage() {
           2026年9月20日時点の表示(画面は一例です)
         </p>
       </div>
+      )}
       <P>
         特徴の全体像は、<InlineLink href="/features">16の特徴のまとめ</InlineLink>でご覧いただけます。
       </P>
@@ -102,9 +107,11 @@ export default function LaunchPage() {
         </p>
       </div>
 
+      {!SHOWCASE_MODE && (
+        <>
       <H2>無料会員でできること</H2>
       <UL>
-        <li>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</li>
+        <li>{FREE_NOTE}</li>
         <li>
           友達紹介では紹介した方・紹介された方の両方が、2か月間どの銘柄も無料でご覧いただけます(先着300名限定のキャンペーンです)。
         </li>
@@ -112,6 +119,8 @@ export default function LaunchPage() {
       <P>
         紹介制度の詳細は、<InlineLink href="/referral-program">友達紹介のご案内</InlineLink>をご覧ください。
       </P>
+        </>
+      )}
 
       <H2>大手町調査室九課の4つの想い</H2>
       <P>このサービスは、次の4つの想いから生まれました。</P>
@@ -130,12 +139,14 @@ export default function LaunchPage() {
       <UL>
         <li>「IPO企業情報AI分析レポート」は、目論見書などの一次情報をもとにAIがIPO銘柄を9つの軸で分析するサービスです。</li>
         <li>超短期・短期・長期の3つの時間軸で整理し、初心者向けと中・上級者向けの2つの読み方を用意しています。</li>
-        <li>無料会員は毎月2銘柄を無料で閲覧できます。友達紹介では2か月間、どの銘柄も無料でご覧いただけます。</li>
+        {!SHOWCASE_MODE && <li>無料会員は毎月2銘柄を無料で閲覧できます。友達紹介では2か月間、どの銘柄も無料でご覧いただけます。</li>}
       </UL>
 
       <H2>まずは1銘柄の分析を見てみてください</H2>
       <P>
-        無料会員でも、毎月2銘柄は無料でご覧いただけます。友達紹介では紹介した方・紹介された方の両方が、2か月間どの銘柄も無料でご覧いただけます(先着300名限定)。
+        {SHOWCASE_MODE
+          ? "全銘柄の分析レポートを、どなたでもお読みいただけます。"
+          : "無料会員でも、毎月2銘柄は無料でご覧いただけます。友達紹介では紹介した方・紹介された方の両方が、2か月間どの銘柄も無料でご覧いただけます(先着300名限定)。"}
       </P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 

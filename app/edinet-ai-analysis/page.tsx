@@ -5,6 +5,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "目論見書(EDINET)をAIが自動解析|100ページの要点を整理する仕組み",
@@ -31,7 +32,7 @@ export default function EdinetAiAnalysisPage() {
       <P>
         「IPO企業情報AI分析レポート」は、この目論見書をAIが自動で読み解きます。この記事では、その仕組みをご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>情報源は目論見書(EDINET)だけ</H2>
@@ -106,7 +107,7 @@ export default function EdinetAiAnalysisPage() {
       </UL>
 
       <H2>目論見書の自動解析を実際に見てみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks

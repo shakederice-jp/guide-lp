@@ -4,6 +4,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "AIのIPO分析は信用できる?間違いを減らすための設計思想",
@@ -30,7 +31,7 @@ export default function AiReliabilityPage() {
       <P>
         「IPO企業情報AI分析レポート」は、この弱点に正面から向き合っています。そのうえで、いくつもの対策を重ねています。この記事では、その設計思想をご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>対策① 情報源は一次情報(目論見書)だけ</H2>
@@ -76,7 +77,7 @@ export default function AiReliabilityPage() {
       </UL>
 
       <H2>対策を重ねた分析を、実際に見てみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks

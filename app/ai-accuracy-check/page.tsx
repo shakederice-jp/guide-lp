@@ -5,6 +5,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "AIのIPO事前分析は当たった?実際の値動きとの「答え合わせ」企画",
@@ -29,7 +30,7 @@ export default function AiAccuracyCheckPage() {
       <P>
         「IPO企業情報AI分析レポート」では、事前の分析と実際の値動きを突き合わせる「答え合わせ」に取り組んでいます。この記事では、その仕組みをご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>答え合わせの仕組み</H2>
@@ -113,7 +114,7 @@ export default function AiAccuracyCheckPage() {
       </UL>
 
       <H2>答え合わせの実例を見てみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks

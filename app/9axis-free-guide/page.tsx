@@ -5,11 +5,12 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
-  title: "IPO分析の9軸参考資料を無料で全公開|折りたたみなしで読める",
+  title: SHOWCASE_MODE ? "IPO分析の9軸参考資料を全公開|折りたたみなしで読める" : "IPO分析の9軸参考資料を無料で全公開|折りたたみなしで読める",
   description:
-    "IPO分析の9軸それぞれの参考資料を、折りたたみなしで全文無料公開。登録前でも中身を確かめてから判断できます。",
+    SHOWCASE_MODE ? "IPO分析の9軸それぞれの参考資料を、折りたたみなしで全文公開。登録前でも中身を確かめてから判断できます。" : "IPO分析の9軸それぞれの参考資料を、折りたたみなしで全文無料公開。登録前でも中身を確かめてから判断できます。",
   path: "/9axis-free-guide",
 });
 
@@ -17,19 +18,19 @@ export default function NineAxisFreeGuidePage() {
   return (
     <article>
       <ArticleJsonLd
-        title="IPO分析の9軸参考資料を無料で全公開|折りたたみなしで読める"
-        description="IPO分析の9軸それぞれの参考資料を、折りたたみなしで全文無料公開。登録前でも中身を確かめてから判断できます。"
+        title={SHOWCASE_MODE ? "IPO分析の9軸参考資料を全公開|折りたたみなしで読める" : "IPO分析の9軸参考資料を無料で全公開|折りたたみなしで読める"}
+        description={SHOWCASE_MODE ? "IPO分析の9軸それぞれの参考資料を、折りたたみなしで全文公開。登録前でも中身を確かめてから判断できます。" : "IPO分析の9軸それぞれの参考資料を、折りたたみなしで全文無料公開。登録前でも中身を確かめてから判断できます。"}
         path="/9axis-free-guide"
       />
       <h1 className="mb-6 font-heading text-3xl font-bold text-brand-tealDark">
-        IPO分析の9軸参考資料を無料で全公開|折りたたみなしで読める
+        {SHOWCASE_MODE ? "IPO分析の9軸参考資料を全公開|折りたたみなしで読める" : "IPO分析の9軸参考資料を無料で全公開|折りたたみなしで読める"}
       </h1>
 
       <P>「続きは会員登録後に」という表示を見て、閲覧をあきらめた経験はありませんか。</P>
       <P>
-        「IPO企業情報AI分析レポート」では、9軸それぞれの参考資料を折りたたまずに全文公開しています。登録前の方でも、無料会員の方と同じ内容をお読みいただけます。
+        「IPO企業情報AI分析レポート」では、9軸それぞれの参考資料を折りたたまずに全文公開しています。{SHOWCASE_MODE ? "どなたでも、全文をお読みいただけます。" : "登録前の方でも、無料会員の方と同じ内容をお読みいただけます。"}
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>折りたたまない理由</H2>
@@ -37,7 +38,7 @@ export default function NineAxisFreeGuidePage() {
         多くのサイトでは、詳しい情報ほど「続きは会員登録後」と隠されます。当調査室九課は、逆の考え方を選びました。
       </P>
       <P>
-        無料でどこまで見せられるかを、隠さずお見せしています。それが、信頼につながると考えています。実際に中身を確かめてから、会員登録をご判断いただけます。
+        {SHOWCASE_MODE ? "どこまで見せられるかを、隠さずお見せしています。" : "無料でどこまで見せられるかを、隠さずお見せしています。"}それが、信頼につながると考えています。実際に中身を確かめてから、会員登録をご判断いただけます。
       </P>
 
       <H2>公開している参考資料の中身</H2>
@@ -108,6 +109,8 @@ export default function NineAxisFreeGuidePage() {
         </p>
       </div>
 
+      {!SHOWCASE_MODE && (
+        <>
       <H2>有料会員との違い</H2>
       <P>
         無料会員が読めるのは、毎月2銘柄までです。ただし、読める銘柄であれば話は別です。9軸の参考資料は、すべて省略なしでご覧いただけます。
@@ -115,16 +118,24 @@ export default function NineAxisFreeGuidePage() {
       <P>
         3銘柄目以降や過去の銘柄まで読みたい場合は、有料会員への登録をご検討ください。
       </P>
+        </>
+      )}
 
       <H2>まとめ</H2>
       <UL>
         <li>9つの軸それぞれの参考資料を、折りたたみなしで全文公開しています。</li>
-        <li>登録前の方でも、無料会員の方と同じ内容をお読みいただけます。</li>
-        <li>無料で読めるのは毎月2銘柄までですが、その範囲内では参考資料は省略されません。</li>
+        {SHOWCASE_MODE ? (
+          <li>どなたでも、全銘柄の参考資料を省略なしでお読みいただけます。</li>
+        ) : (
+          <>
+            <li>登録前の方でも、無料会員の方と同じ内容をお読みいただけます。</li>
+            <li>無料で読めるのは毎月2銘柄までですが、その範囲内では参考資料は省略されません。</li>
+          </>
+        )}
       </UL>
 
       <H2>9軸の参考資料を実際にご覧ください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks

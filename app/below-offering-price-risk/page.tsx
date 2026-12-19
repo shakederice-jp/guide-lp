@@ -4,6 +4,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "IPOの公募割れリスクとは?兆候と向き合い方を隠さず解説",
@@ -30,7 +31,7 @@ export default function BelowOfferingPriceRiskPage() {
       <P>
         「IPO企業情報AI分析レポート」では、こうした公募割れのリスクも隠さずお伝えする方針で分析しています。この記事では、その考え方をご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>公募割れとは</H2>
@@ -72,7 +73,7 @@ export default function BelowOfferingPriceRiskPage() {
       </UL>
 
       <H2>リスクも含めた分析を見てみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks

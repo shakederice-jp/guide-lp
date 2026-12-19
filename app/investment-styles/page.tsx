@@ -5,6 +5,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "IPO投資はデイトレ・短期・長期でどう違う?投資スタイル別の見方",
@@ -31,7 +32,7 @@ export default function InvestmentStylesPage() {
       <P>
         「IPO企業情報AI分析レポート」は、超短期・短期・長期という3つの投資スタイルに分けて分析しています。この記事では、その考え方をご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>9軸を3つの時間軸に分けています</H2>
@@ -53,8 +54,9 @@ export default function InvestmentStylesPage() {
       </P>
 
       <P>
-        この投資スタイル別の考え方は、どの有料プランでも共通してお読みいただけます。
+        {SHOWCASE_MODE ? "この投資スタイル別の考え方は、どの銘柄でも共通してお読みいただけます。" : "この投資スタイル別の考え方は、どの有料プランでも共通してお読みいただけます。"}
       </P>
+      {!SHOWCASE_MODE && (
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/pricing-plans.png"
@@ -67,6 +69,7 @@ export default function InvestmentStylesPage() {
           画面は一例です
         </p>
       </div>
+      )}
 
       <H2>どの投資スタイルでも判断材料になります</H2>
       <P>
@@ -113,7 +116,7 @@ export default function InvestmentStylesPage() {
       </UL>
 
       <H2>投資スタイル別の分析を見てみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks

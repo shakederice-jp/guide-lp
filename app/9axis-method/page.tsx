@@ -6,6 +6,7 @@ import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
 import { RiskCategoryCard } from "@/components/RiskCard";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "IPOの9軸分析メソッドとは?AIが多角的に評価する9つの視点",
@@ -40,7 +41,7 @@ export default function NineAxisMethodPage() {
       <P>
         「IPO企業情報AI分析レポート」では、1つの銘柄を9つの軸に分けて評価する「9軸分析メソッド」を採用しています。この記事では、9軸の全体像と、そう設計した理由をご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>9軸の全体像 ― 3つの時間軸 × 3つの視点</H2>
@@ -171,9 +172,9 @@ export default function NineAxisMethodPage() {
         ]}
       />
 
-      <H2>9軸のもとになったデータは、無料で確認できます</H2>
+      <H2>{SHOWCASE_MODE ? "9軸のもとになったデータは、すべて確認できます" : "9軸のもとになったデータは、無料で確認できます"}</H2>
       <P>
-        9軸それぞれの参考資料は、折りたたみなしで無料公開しています。会員登録前に、どんな観点で分析しているかを確認したい方は、<InlineLink href="/9axis-free-guide">9軸の参考資料の無料公開ページ</InlineLink>をご覧ください。
+        9軸それぞれの参考資料は、{SHOWCASE_MODE ? "折りたたみなしで公開しています。" : "折りたたみなしで無料公開しています。"}会員登録前に、どんな観点で分析しているかを確認したい方は、<InlineLink href="/9axis-free-guide">9軸の参考資料の無料公開ページ</InlineLink>をご覧ください。
       </P>
 
       <H2>まとめ</H2>
@@ -184,13 +185,13 @@ export default function NineAxisMethodPage() {
       </UL>
 
       <H2>9軸の分析を、実際の銘柄で見てみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks
         links={[
           { href: "/edinet-ai-analysis", label: "AIによる目論見書(EDINET)自動解析の仕組み" },
-          { href: "/9axis-free-guide", label: "9軸の参考資料を無料公開" },
+          { href: "/9axis-free-guide", label: (SHOWCASE_MODE ? "9軸の参考資料を公開" : "9軸の参考資料を無料公開") },
           { href: "/investment-styles", label: "IPO投資はデイトレ・短期・長期でどう違う?" },
         ]}
       />

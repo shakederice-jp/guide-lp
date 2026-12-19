@@ -4,6 +4,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "時代の変化を、チャンスに変える会社を応援したい ― 大手町調査室九課をつくった理由",
@@ -73,7 +74,7 @@ export default function OurStoryPage() {
       <P>
         大手町調査室九課は、投資の結果を約束するものではありません。判断の材料を、できるだけ誠実でわかりやすい形でお届けするサービスです。
       </P>
-      <P>無料会員でも、毎月2銘柄は無料でご覧いただけます。まずは1銘柄、分析を見てみてください。</P>
+      <P>{SHOWCASE_MODE ? "全銘柄の分析レポートを、どなたでもお読みいただけます。まずは1銘柄" : "無料会員でも、毎月2銘柄は無料でご覧いただけます。まずは1銘柄"}、分析を見てみてください。</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <PrevNextNav current="/our-story" />

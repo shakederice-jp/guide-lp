@@ -5,6 +5,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "IPOのロックアップ解除とは?日程と株価への影響、カウントダウン機能",
@@ -31,7 +32,7 @@ export default function LockupCountdownPage() {
       <P>
         ロックアップが解除されると、市場に出回る株数が急に増えることがあります。「IPO企業情報AI分析レポート」では、解除日までの日数をカウントダウン表示しています。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>ロックアップ解除で何が起きるか</H2>
@@ -78,7 +79,7 @@ export default function LockupCountdownPage() {
       </UL>
 
       <H2>ロックアップ解除のカウントダウンを見てみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks

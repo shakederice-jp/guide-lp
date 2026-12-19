@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { H2, P, UL, InlineLink } from "@/components/Prose";
 import { pageMetadata } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "運営者情報",
@@ -64,7 +65,7 @@ export default function AboutPage() {
         <li>本サイトおよびサービスの分析・スコアは、AIによる試算値です。投資の勧誘や助言ではありません。</li>
         <li>最終的な投資判断は、ご自身の責任のもとで行ってください。</li>
         <li>本サイトの内容の無断転載・複製・スクレイピングを禁じます。</li>
-        <li>サービスの料金・お申し込み・キャンセルなどの詳細は、サービスのサイトでご確認ください。</li>
+        {!SHOWCASE_MODE && <li>サービスの料金・お申し込み・キャンセルなどの詳細は、サービスのサイトでご確認ください。</li>}
       </UL>
 
       <H2>関連ページ</H2>

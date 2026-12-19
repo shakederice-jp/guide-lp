@@ -1,6 +1,0 @@
-トップページに画像を3枚追加
-
-- 投資シミュレーション実績、IPOカレンダー、IPO予定企業一覧のスクリーンショットをトップページに追加
-
-Co-Authored-By: Claude Sonnet 5 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_01CjJcx8exm9jbFcji6MHeMQ

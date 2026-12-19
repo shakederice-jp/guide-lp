@@ -5,6 +5,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "既存のIPO情報サイトとどう違う?AI分析レポートの16の特徴",
@@ -52,7 +53,7 @@ export default function FeaturesPage() {
       <P>
         「IPO企業情報AI分析レポート」には、そうした迷いに向き合うための16の特徴があります。この記事では、その全体像を一覧でご紹介します。気になる項目は、リンク先のページで詳しく説明しています。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
@@ -105,7 +106,7 @@ export default function FeaturesPage() {
         <Item href="/investment-styles" label="デイトレ・短期・長期の投資スタイル別の見方" tag="長い目で応援" desc="超短期・短期・長期という3つの時間軸で、同じ銘柄を整理します。" />
         <Item href="/for-beginners-and-advanced" label="初心者から中・上級者までのレベル別の読み方" tag="わかりやすさ" desc="同じ銘柄のページの中で、2つの読み方を選べます。" />
         <Item href="/deep-dive-3-points" label="儲けの仕組み・上場ストーリー・競合との違い" tag="長い目で応援・わかりやすさ" desc="「深掘り3要素」として、会社の中身を読み解きます。" />
-        <Item href="/9axis-free-guide" label="9軸の参考資料の無料全公開" tag="多角的な深掘り" desc="折りたたみなしで、全文をお読みいただけます。" />
+        <Item href="/9axis-free-guide" label={SHOWCASE_MODE ? "9軸の参考資料の全公開" : "9軸の参考資料の無料全公開"} tag="多角的な深掘り" desc="折りたたみなしで、全文をお読みいただけます。" />
       </UL>
 
       <H2>リスクと時間に向き合う機能</H2>
@@ -123,6 +124,7 @@ export default function FeaturesPage() {
       <UL>
         <Item href={APP_URL} label="3分で分かる結論カード" tag="わかりやすさ" desc="分析ページの冒頭に、注目点と注意点とAIの見立てを1つのカードにまとめています。" />
       </UL>
+      {!SHOWCASE_MODE && (
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/three-minute-card.png"
@@ -135,6 +137,7 @@ export default function FeaturesPage() {
           2026年10月時点の表示(画面は一例です)
         </p>
       </div>
+      )}
       <UL>
         <Item href={`${APP_URL}/schedule`} label="IPO週報(週刊ブリーフ)" tag="わかりやすさ・長い目で応援" desc="毎週金曜日に、その週のIPO情報をメールでまとめてお届けします。" />
         <Item href={`${APP_URL}/tax-nisa`} label="税金・NISAガイド" tag="わかりやすさ" desc="IPO株の利益にかかる税金と、NISA枠の使い方を無料で解説しています。" />
@@ -153,11 +156,16 @@ export default function FeaturesPage() {
         </p>
       </div>
 
+      {!SHOWCASE_MODE && (
+        <>
       <H2>はじめやすさ</H2>
       <UL>
         <Item href="/referral-program" label="友達紹介プログラム" tag="長い目で応援" desc="紹介した方・紹介された方の両方が、2か月間どの銘柄も無料でご覧いただけます(先着300名限定)。" />
       </UL>
+        </>
+      )}
       <P>効果的な使い方は、次の4ステップです。</P>
+      {!SHOWCASE_MODE && (
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/how-to-use-steps.png"
@@ -170,6 +178,7 @@ export default function FeaturesPage() {
           画面は一例です
         </p>
       </div>
+      )}
 
       <H2>16の特徴に込めた想い</H2>
       <P>16の特徴はどれも、大手町調査室九課の次の想いから生まれています。</P>
@@ -187,12 +196,14 @@ export default function FeaturesPage() {
       <UL>
         <li>16の特徴は、「分析の仕組みと信頼性」「読み方を選べる設計」「リスクと時間に向き合う機能」「忙しい方の時間を節約する新機能」「はじめやすさ」に分けられます。</li>
         <li>超短期・短期・長期の3つの時間軸と、初心者向け・中・上級者向けの2つの読み方があります。目的に合わせて、使えます。</li>
-        <li>無料会員は毎月2銘柄を無料でご覧いただけます。</li>
+        {!SHOWCASE_MODE && <li>無料会員は毎月2銘柄を無料でご覧いただけます。</li>}
       </UL>
 
       <H2>気になる特徴から試してみてください</H2>
       <P>
-        無料会員登録は課金不要です。友達紹介では紹介した方・紹介された方の両方が、2か月間どの銘柄も無料でご覧いただけます(先着300名限定)。
+        {SHOWCASE_MODE
+          ? "全銘柄の分析レポートを、どなたでもお読みいただけます。"
+          : "無料会員登録は課金不要です。友達紹介では紹介した方・紹介された方の両方が、2か月間どの銘柄も無料でご覧いただけます(先着300名限定)。"}
       </P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 

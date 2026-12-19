@@ -5,26 +5,27 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { ARTICLES } from "@/lib/articles";
 import { pageMetadata } from "@/lib/seo";
 import { ItemListJsonLd, FaqJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "IPOをAIが徹底分析|デイトレ~長期投資家別",
   description:
-    "IPO銘柄をAIが目論見書から詳細に分析。デイトレ・短期・長期の投資スタイル別に、9つの軸で多角的に解説します。無料会員は毎月2銘柄を無料でご覧いただけます。",
+    "IPO銘柄をAIが目論見書から詳細に分析。デイトレ・短期・長期の投資スタイル別に、9つの軸で多角的に解説します。" + (SHOWCASE_MODE ? "全銘柄の分析レポートを、どなたでもお読みいただけます。" : "無料会員は毎月2銘柄を無料でご覧いただけます。"),
   path: "/",
 });
 
-const FAQ_ITEMS = [
+const FAQ_ITEMS_ALL = [
   {
     q: "IPO企業情報AI分析レポートとは何ですか?",
-    a: "目論見書(EDINET)をAIが解析し、超短期・短期・長期の9つの軸で多角的に評価するサービスです。無料会員登録で、毎月2銘柄を無料でご覧いただけます。",
+    a: "目論見書(EDINET)をAIが解析し、超短期・短期・長期の9つの軸で多角的に評価するサービスです。" + (SHOWCASE_MODE ? "全銘柄の分析レポートをお読みいただけます。" : "無料会員登録で、毎月2銘柄を無料でご覧いただけます。"),
   },
   {
     q: "初心者でも使えますか?",
     a: "財務諸表が読めなくても理解できる初心者向けの分析と、9軸の詳しいデータをそのまま読める中上級者向けの分析があります。いつでも切り替えてお読みいただけます。",
   },
   {
-    q: "すべての銘柄を無料で見られますか?",
-    a: "毎月、日付順で最初の2銘柄は無料でご覧いただけます。それ以外の銘柄は、単体購入または有料プランでのご利用になります。",
+    q: (SHOWCASE_MODE ? "すべての銘柄を見られますか?" : "すべての銘柄を無料で見られますか?"),
+    a: (SHOWCASE_MODE ? "はい。全銘柄の分析レポートを、どなたでもお読みいただけます。" : "毎月、日付順で最初の2銘柄は無料でご覧いただけます。それ以外の銘柄は、単体購入または有料プランでのご利用になります。"),
   },
   {
     q: "AIの分析はどこまで信用できますか?",
@@ -35,6 +36,9 @@ const FAQ_ITEMS = [
     a: "友達紹介プログラムでは、紹介した方・された方の両方が2か月間どの銘柄も無料でご覧いただけます(先着300名限定)。",
   },
 ];
+
+// 公開用モードでは、友達紹介のFAQを出さない
+const FAQ_ITEMS = SHOWCASE_MODE ? FAQ_ITEMS_ALL.filter((x) => !x.q.includes("友達紹介")) : FAQ_ITEMS_ALL;
 
 const FOUR_THOUGHTS = [
   {
@@ -70,11 +74,12 @@ export default function TopPage() {
           デイトレ〜長期投資家別
         </h1>
         <P>
-          IPO銘柄をAIが目論見書から詳細に分析。デイトレ・短期・長期の投資スタイル別に、9つの軸で多角的に解説します。無料会員は毎月2銘柄を無料でご覧いただけます。
+          IPO銘柄をAIが目論見書から詳細に分析。デイトレ・短期・長期の投資スタイル別に、9つの軸で多角的に解説します。{SHOWCASE_MODE ? "全銘柄の分析レポートを、どなたでもお読みいただけます。" : "無料会員は毎月2銘柄を無料でご覧いただけます。"}
         </P>
         <CtaButton href={APP_URL}>分析ページへ</CtaButton>
       </section>
 
+      {!SHOWCASE_MODE && (
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/top-simulation-results.png"
@@ -87,6 +92,7 @@ export default function TopPage() {
           サンプルデータによる例示です
         </p>
       </div>
+      )}
 
       <H2>大手町調査室九課の4つの想い</H2>
       <div className="mb-4 grid gap-4 sm:grid-cols-2">
@@ -113,6 +119,7 @@ export default function TopPage() {
         ))}
       </UL>
 
+      {!SHOWCASE_MODE && (
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/top-calendar-wide.png"
@@ -125,15 +132,21 @@ export default function TopPage() {
           画面は一例です
         </p>
       </div>
+      )}
 
-      <H2>無料会員でできること</H2>
-      <UL>
-        <li>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</li>
-        <li>
-          友達紹介では紹介した方・紹介された方の両方が、2か月間どの銘柄も無料でご覧いただけます(先着300名限定)。
-        </li>
-      </UL>
+      {!SHOWCASE_MODE && (
+        <>
+          <H2>無料会員でできること</H2>
+          <UL>
+            <li>{FREE_NOTE}</li>
+            <li>
+              友達紹介では紹介した方・紹介された方の両方が、2か月間どの銘柄も無料でご覧いただけます(先着300名限定)。
+            </li>
+          </UL>
+        </>
+      )}
 
+      {!SHOWCASE_MODE && (
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/top-schedule-list.png"
@@ -146,6 +159,7 @@ export default function TopPage() {
           画面は一例です
         </p>
       </div>
+      )}
 
       <H2>よくある質問</H2>
       <FaqJsonLd items={FAQ_ITEMS.map((f) => ({ q: f.q, a: f.a }))} />

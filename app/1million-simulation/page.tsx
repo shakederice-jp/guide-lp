@@ -5,6 +5,7 @@ import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "IPOを公募価格で100万円買っていたら今いくら?シミュレーション機能",
@@ -31,7 +32,7 @@ export default function OneMillionSimulationPage() {
       <P>
         「IPO企業情報AI分析レポート」には、公募価格で100万円投資したと仮定するシミュレーション機能があります。この記事では、その使い方をご紹介します。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>銘柄カードで誰でもすぐに確認できます</H2>
@@ -39,6 +40,7 @@ export default function OneMillionSimulationPage() {
         トップページの銘柄カードには「100万円投資なら現在、¥◯◯◯(+◯.◯%)」の表示が自動で出ます。対象は、上場済みで公募価格が確定している銘柄です。
       </P>
       <P>ログインや、追跡の手続きは必要ありません。</P>
+      {!SHOWCASE_MODE && (
       <div className="my-6 overflow-hidden rounded-2xl border border-brand-pale">
         <Image
           src="/guide/simulation-cards.png"
@@ -51,6 +53,7 @@ export default function OneMillionSimulationPage() {
           2026年9月時点の表示(画面は一例です)
         </p>
       </div>
+      )}
 
       <H2>マイページでは、保有銘柄をまとめて確認</H2>
       <P>
@@ -89,7 +92,7 @@ export default function OneMillionSimulationPage() {
       </UL>
 
       <H2>実際にシミュレーションを見てみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks

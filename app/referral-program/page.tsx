@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { H2, P, UL, Small, InlineLink, RelatedLinks } from "@/components/Prose";
 import { CtaButton, APP_URL } from "@/components/CtaButton";
 import { PrevNextNav } from "@/components/PrevNextNav";
 import { pageMetadata } from "@/lib/seo";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { SHOWCASE_MODE, FREE_NOTE } from "@/lib/showcase";
 
 export const metadata: Metadata = pageMetadata({
   title: "友達紹介で2か月無料|IPO分析アプリの紹介プログラム",
@@ -13,6 +15,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function ReferralProgramPage() {
+  if (SHOWCASE_MODE) notFound(); // 公開用モードでは紹介制度のページを表示しない
   return (
     <article>
       <ArticleJsonLd
@@ -27,7 +30,7 @@ export default function ReferralProgramPage() {
       <P>
         「IPO企業情報AI分析レポート」には、友達紹介プログラムがあります。紹介した人と紹介された人の、両方が特典を受けられます。
       </P>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <H2>特典の内容</H2>
@@ -61,7 +64,7 @@ export default function ReferralProgramPage() {
       </UL>
 
       <H2>無料会員登録からはじめてみてください</H2>
-      <P>無料会員登録は課金不要です。毎月2銘柄は、無料でご覧いただけます。</P>
+      <P>{FREE_NOTE}</P>
       <CtaButton href={APP_URL}>分析ページへ</CtaButton>
 
       <RelatedLinks
